@@ -1,0 +1,2515 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
+<meta name="theme-color" content="#1A1410"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="LOBSTER"/>
+<title>LOBSTER — Notre histoire</title>
+<link rel="manifest" href="manifest.json"/>
+<link rel="apple-touch-icon" href="icons/icon-192.png"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+/* ============================================
+   LOBSTER — Notre histoire
+   Édition intime [12:12]
+   ============================================ */
+
+:root {
+  --cream: #F2EDE4;
+  --cream-2: #E8DECB;
+  --cream-3: #C9C0B0;
+  --ink: #1A1410;
+  --ink-2: #3D2D24;
+  --lobster: #C44D3A;
+  --lobster-dark: #8B2E1F;
+  --sepia: #6B5D4F;
+  --line: #E0D8CC;
+  --shadow: rgba(26, 20, 16, 0.15);
+  --safe-top: env(safe-area-inset-top);
+  --safe-bottom: env(safe-area-inset-bottom);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--cream);
+  font-family: 'Space Grotesk', sans-serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'ss01' on, 'ss02' on;
+}
+
+input, textarea {
+  -webkit-user-select: text;
+  user-select: text;
+  font-family: inherit;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+}
+
+.mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.app {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  height: 100vh;
+  height: 100dvh;
+  position: relative;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+/* ============================================
+   INTRO SCREEN
+   ============================================ */
+
+.intro-screen {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: #000;
+  z-index: 5000;
+  overflow: hidden;
+}
+
+.intro-video {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+
+.intro-content {
+  position: absolute;
+  bottom: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+#enterBtn {
+  background: transparent;
+  color: var(--cream);
+  border: 1px solid var(--cream);
+  padding: 12px 36px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: all 0.4s ease, opacity 2.5s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#enterBtn:hover, #enterBtn:active {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+@keyframes slideUp {
+  to { transform: translateY(-100%); }
+}
+
+.intro-screen.exit {
+  animation: slideUp 0.8s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+
+.header {
+  background: var(--ink);
+  color: var(--cream);
+  padding: calc(14px + var(--safe-top)) 20px 18px;
+  position: relative;
+  z-index: 10;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 18px;
+}
+
+.header-title-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.header-edition {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  color: var(--lobster);
+}
+
+.header-logo {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1;
+  margin-top: 4px;
+}
+
+.header-menu {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--sepia);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.header-menu:active {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.header-counter {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+#badgeCount {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 34px;
+  font-weight: 500;
+  color: var(--lobster);
+  letter-spacing: -1px;
+  line-height: 1;
+}
+
+.header-counter-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--cream-3);
+}
+
+.progress-bar {
+  height: 3px;
+  background: rgba(255, 255, 255, 0.1);
+  margin-top: 12px;
+  overflow: hidden;
+}
+
+#progressFill {
+  height: 100%;
+  background: var(--lobster);
+  width: 0%;
+  transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ============================================
+   TABS
+   ============================================ */
+
+.tabs {
+  background: var(--ink);
+  display: flex;
+  padding: 0 20px;
+  position: relative;
+  z-index: 9;
+}
+
+.tab {
+  flex: 1;
+  padding: 12px 0;
+  text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--sepia);
+  border-bottom: 2px solid transparent;
+  transition: color 0.3s ease, border-color 0.3s ease;
+  position: relative;
+}
+
+.tab.active {
+  color: var(--cream);
+  border-bottom-color: var(--lobster);
+}
+
+/* ============================================
+   GRID OF BADGES
+   ============================================ */
+
+.badge-section {
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 0; right: 0;
+  padding-top: calc(140px + var(--safe-top));
+  padding-bottom: calc(80px + var(--safe-bottom));
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--cream);
+}
+
+.badge-grid {
+  padding: 16px 12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.badge-card {
+  background: var(--cream);
+  border: 1.5px solid var(--sepia);
+  border-style: dashed;
+  padding: 12px;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+  aspect-ratio: 1 / 1.2;
+  display: flex;
+  flex-direction: column;
+}
+
+.badge-card.validated {
+  background: #fff;
+  border: 1.5px solid var(--ink);
+  border-style: solid;
+}
+
+.badge-card:active {
+  transform: scale(0.97);
+}
+
+.badge-card.dragging {
+  background: var(--lobster);
+  border-color: var(--ink);
+  transform: rotate(-3deg) scale(1.05);
+  box-shadow: 0 8px 20px var(--shadow);
+  z-index: 100;
+}
+
+.badge-card.dragging .badge-num,
+.badge-card.dragging .badge-title,
+.badge-card.dragging .badge-status {
+  color: var(--cream);
+}
+
+.badge-card.drop-target {
+  border-color: var(--lobster) !important;
+  border-style: dashed !important;
+}
+
+.badge-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.badge-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--sepia);
+  letter-spacing: 1.5px;
+}
+
+.badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid var(--sepia);
+}
+
+.badge-card.validated .badge-dot {
+  background: var(--lobster);
+  border-color: var(--lobster);
+}
+
+.badge-title {
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--ink);
+  flex: 1;
+  word-break: break-word;
+}
+
+.badge-card:not(.validated) .badge-title {
+  color: var(--sepia);
+}
+
+.badge-status {
+  border-top: 0.5px solid var(--line);
+  margin-top: 8px;
+  padding-top: 5px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px;
+  color: var(--sepia);
+  letter-spacing: 1px;
+}
+
+.badge-card:not(.validated) .badge-status::after {
+  content: 'EN COURS';
+}
+
+.badge-card.validated .badge-status::after {
+  content: 'VALIDÉ';
+}
+
+.badge-drag-handle {
+  display: none;
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  color: var(--sepia);
+  letter-spacing: 1px;
+  line-height: 0.5;
+}
+
+body.reorder-mode .badge-drag-handle {
+  display: block;
+}
+
+body.reorder-mode .badge-card {
+  cursor: grab;
+}
+
+body.reorder-mode .badge-card:active {
+  cursor: grabbing;
+}
+
+/* ============================================
+   FLOATING ADD BUTTON
+   ============================================ */
+
+.fab {
+  position: fixed;
+  bottom: calc(20px + var(--safe-bottom));
+  right: 20px;
+  width: 56px;
+  height: 56px;
+  background: var(--lobster);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cream);
+  font-size: 28px;
+  font-weight: 300;
+  box-shadow: 0 4px 16px rgba(26, 20, 16, 0.25);
+  z-index: 50;
+  transition: transform 0.2s ease, opacity 0.3s ease;
+}
+
+.fab:active {
+  transform: scale(0.92);
+}
+
+body.reorder-mode .fab {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ============================================
+   REORDER BANNER
+   ============================================ */
+
+.reorder-banner {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  max-width: 480px;
+  margin: 0 auto;
+  background: var(--ink);
+  color: var(--cream);
+  padding: calc(12px + var(--safe-top)) 20px 12px;
+  z-index: 100;
+  align-items: center;
+  justify-content: space-between;
+}
+
+body.reorder-mode .reorder-banner {
+  display: flex;
+}
+
+body.reorder-mode .header,
+body.reorder-mode .tabs {
+  display: none;
+}
+
+body.reorder-mode .badge-section {
+  padding-top: calc(70px + var(--safe-top));
+}
+
+.reorder-banner-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--lobster);
+  letter-spacing: 2px;
+}
+
+.reorder-banner-hint {
+  font-size: 11px;
+  color: var(--cream-3);
+  margin-top: 2px;
+}
+
+.reorder-done {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: var(--cream);
+  border-bottom: 1px solid var(--lobster);
+  padding-bottom: 2px;
+}
+
+/* ============================================
+   MODAL — bottom sheet
+   ============================================ */
+
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(26, 20, 16, 0.6);
+  z-index: 1000;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.modal-overlay.show {
+  display: flex;
+  animation: fadeIn 0.25s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal {
+  background: var(--cream);
+  border: 1.5px solid var(--ink);
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 22px 20px calc(20px + var(--safe-bottom));
+  transform: translateY(100%);
+  animation: slideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes slideUp {
+  to { transform: translateY(0); }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.modal-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--sepia);
+  letter-spacing: 2px;
+}
+
+.modal-close {
+  font-size: 18px;
+  color: var(--ink);
+  padding: 4px;
+}
+
+.modal-title {
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  margin-bottom: 18px;
+}
+
+.field-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--sepia);
+  letter-spacing: 1.5px;
+  margin-bottom: 6px;
+}
+
+.field-input {
+  width: 100%;
+  background: #fff;
+  border: 0.5px solid var(--ink);
+  padding: 11px 12px;
+  font-size: 13px;
+  color: var(--ink);
+  margin-bottom: 16px;
+  outline: none;
+  border-radius: 0;
+  font-family: inherit;
+}
+
+.field-input:focus {
+  border-color: var(--lobster);
+  border-width: 1px;
+}
+
+textarea.field-input {
+  resize: none;
+  font-family: 'Space Grotesk', sans-serif;
+  font-style: italic;
+  line-height: 1.5;
+  min-height: 80px;
+}
+
+.photo-upload {
+  background: var(--cream-2);
+  border: 1.5px dashed var(--sepia);
+  padding: 24px 12px;
+  text-align: center;
+  margin-bottom: 16px;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+  position: relative;
+  overflow: hidden;
+  min-height: 90px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.photo-upload:active {
+  border-color: var(--lobster);
+}
+
+.photo-upload-icon {
+  font-size: 22px;
+  color: var(--sepia);
+  margin-bottom: 4px;
+}
+
+.photo-upload-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--sepia);
+  letter-spacing: 1.5px;
+}
+
+.photo-upload img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-upload.has-photo {
+  padding: 0;
+  border-style: solid;
+  min-height: auto;
+}
+
+.photo-upload.has-photo .photo-upload-icon,
+.photo-upload.has-photo .photo-upload-label {
+  display: none;
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  transition: opacity 0.2s ease, transform 0.1s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--lobster);
+  color: var(--cream);
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--sepia);
+}
+
+.btn-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.btn-row .btn {
+  flex: 1;
+}
+
+/* ============================================
+   DETAIL VIEW (full screen)
+   ============================================ */
+
+.detail-screen {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: var(--cream);
+  z-index: 800;
+  display: none;
+  flex-direction: column;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.detail-screen.show {
+  display: flex;
+  animation: fadeIn 0.25s ease forwards;
+}
+
+.detail-header {
+  padding: calc(14px + var(--safe-top)) 20px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--cream);
+}
+
+.detail-back, .detail-more {
+  font-size: 22px;
+  color: var(--ink);
+  padding: 4px 8px;
+}
+
+.detail-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--sepia);
+  letter-spacing: 2px;
+}
+
+.detail-body {
+  flex: 1;
+  padding: 8px 20px 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.detail-card {
+  background: #fff;
+  border: 1.5px solid var(--ink);
+  padding: 18px;
+  margin-bottom: 14px;
+}
+
+.detail-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+#detailNum {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--sepia);
+  letter-spacing: 1.5px;
+}
+
+#detailDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid var(--sepia);
+}
+
+#detailDot.validated {
+  background: var(--lobster);
+  border-color: var(--lobster);
+}
+
+#detailTitle {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+}
+
+.detail-card-bottom {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 0.5px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+#detailDate {
+  color: var(--sepia);
+}
+
+.detail-note-card {
+  background: #fff;
+  border: 0.5px solid var(--ink);
+  padding: 14px;
+}
+
+.detail-actions {
+  padding: 14px 20px calc(20px + var(--safe-bottom));
+  display: flex;
+  gap: 8px;
+  background: var(--cream);
+}
+
+.detail-actions .btn-validate {
+  flex: 2;
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.detail-actions .btn-validate.validated {
+  background: var(--lobster);
+}
+
+.detail-actions .btn-secondary {
+  flex: 1;
+}
+
+/* ============================================
+   ABOUT SCREEN
+   ============================================ */
+
+.about-screen {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: var(--ink);
+  color: var(--cream);
+  z-index: 800;
+  display: none;
+  flex-direction: column;
+  max-width: 480px;
+  margin: 0 auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.about-screen.show {
+  display: flex;
+  animation: fadeIn 0.3s ease forwards;
+}
+
+.about-header {
+  padding: calc(14px + var(--safe-top)) 20px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  background: var(--ink);
+  z-index: 2;
+}
+
+.about-back {
+  font-size: 22px;
+  color: var(--cream);
+  padding: 4px 8px;
+}
+
+.about-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--sepia);
+  letter-spacing: 2px;
+}
+
+.about-body {
+  padding: 12px 26px 32px;
+}
+
+.about-edition {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--lobster);
+  letter-spacing: 2.5px;
+  margin-bottom: 12px;
+}
+
+.about-title {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -1px;
+  margin-bottom: 24px;
+}
+
+.about-text {
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--cream-3);
+  margin-bottom: 18px;
+}
+
+.about-divider {
+  border-top: 0.5px solid var(--ink-2);
+  margin: 28px 0 18px;
+}
+
+.about-meta-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--sepia);
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+
+.about-meta-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 15px;
+  color: var(--lobster);
+  letter-spacing: 1px;
+}
+
+.about-footer {
+  margin-top: 32px;
+  text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--sepia);
+  letter-spacing: 2px;
+}
+
+/* ============================================
+   OPTIONS MENU (bottom sheet)
+   ============================================ */
+
+.options-menu {
+  background: var(--cream);
+  border: 1.5px solid var(--ink);
+  width: 100%;
+  max-width: 480px;
+  padding: 16px 0 calc(16px + var(--safe-bottom));
+  transform: translateY(100%);
+  animation: slideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.options-menu-header {
+  padding: 0 20px 14px;
+  border-bottom: 0.5px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.options-menu-item {
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 0.5px solid var(--line);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.options-menu-item:active {
+  background: var(--cream-2);
+}
+
+.options-menu-item:last-child {
+  border-bottom: none;
+}
+
+.options-menu-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.options-menu-arrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--sepia);
+  letter-spacing: 1px;
+}
+
+/* ============================================
+   VALIDATION ANIMATION OVERLAY
+   ============================================ */
+
+.celebration {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: var(--ink);
+  z-index: 3000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  overflow: hidden;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.celebration.show {
+  display: flex;
+}
+
+.celebration-pulse {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(circle, rgba(196, 77, 58, 0.6) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: celebrationPulse 1.4s ease-out;
+}
+
+@keyframes celebrationPulse {
+  0% { transform: scale(0.3); opacity: 1; }
+  100% { transform: scale(8); opacity: 0; }
+}
+
+.celebration-card {
+  background: var(--cream);
+  border: 2px solid var(--lobster);
+  padding: 20px 16px;
+  width: 70%;
+  max-width: 240px;
+  position: relative;
+  transform: scale(0);
+  animation: cardPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes cardPop {
+  to { transform: scale(1); }
+}
+
+.celebration-badge {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  background: var(--lobster);
+  color: var(--cream);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+  padding: 4px 8px;
+  opacity: 0;
+  animation: badgePop 0.4s ease 0.6s forwards;
+}
+
+@keyframes badgePop {
+  to { opacity: 1; transform: scale(1.05); }
+}
+
+.celebration-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+#celebNum {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--sepia);
+  letter-spacing: 1.5px;
+}
+
+.celebration-check {
+  width: 16px;
+  height: 16px;
+  background: var(--lobster);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cream);
+  font-size: 10px;
+}
+
+#celebTitle {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.celebration-card-bottom {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 0.5px solid var(--line);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--lobster);
+  letter-spacing: 1.5px;
+}
+
+.celebration-text {
+  margin-top: 36px;
+  text-align: center;
+  opacity: 0;
+  animation: textIn 0.5s ease 0.8s forwards;
+}
+
+@keyframes textIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.celebration-text {
+  transform: translateY(10px);
+}
+
+.celebration-chapter {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--lobster);
+  letter-spacing: 3px;
+  margin-bottom: 8px;
+}
+
+.celebration-sub {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--cream);
+}
+
+.confetti {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  opacity: 0;
+  animation: confetti 1.5s ease-out forwards;
+}
+
+@keyframes confetti {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+  100% { opacity: 0; transform: translate(var(--tx), var(--ty)) rotate(720deg); }
+}
+
+/* ============================================
+   FINAL EASTER EGG (20/20)
+   ============================================ */
+
+.finale {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: var(--lobster);
+  color: var(--cream);
+  z-index: 4000;
+  display: none;
+  flex-direction: column;
+  max-width: 480px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.finale.show {
+  display: flex;
+  animation: fadeIn 0.6s ease forwards;
+}
+
+.finale-bg {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255,255,255,0.1) 0%, transparent 50%),
+    radial-gradient(circle at 70% 80%, rgba(0,0,0,0.2) 0%, transparent 50%);
+}
+
+.finale-content {
+  position: relative;
+  flex: 1;
+  padding: calc(40px + var(--safe-top)) 28px calc(32px + var(--safe-bottom));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.finale-header {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--cream);
+  opacity: 0.85;
+}
+
+.finale-number {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 130px;
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: -6px;
+  color: var(--cream);
+}
+
+.finale-count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 15px;
+  letter-spacing: 4px;
+  color: var(--cream);
+  opacity: 0.85;
+  margin-top: 6px;
+}
+
+.finale-divider {
+  height: 1px;
+  background: var(--cream);
+  opacity: 0.4;
+  margin: 28px 0 24px;
+}
+
+.finale-title {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.6px;
+}
+
+.finale-sub {
+  font-size: 14px;
+  line-height: 1.6;
+  opacity: 0.9;
+  margin-top: 12px;
+  font-style: italic;
+}
+
+.finale-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.finale-btn {
+  display: inline-block;
+  border: 1px solid var(--cream);
+  padding: 12px 18px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--cream);
+  background: transparent;
+  text-align: center;
+  flex: 1;
+}
+
+.finale-btn.primary {
+  background: var(--cream);
+  color: var(--lobster);
+}
+
+/* ============================================
+   TOAST
+   ============================================ */
+
+.toast {
+  position: fixed;
+  bottom: calc(96px + var(--safe-bottom));
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--ink);
+  color: var(--cream);
+  padding: 12px 24px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  z-index: 2000;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 60px 24px;
+  color: var(--sepia);
+}
+
+.empty-state-icon {
+  font-size: 40px;
+  margin-bottom: 12px;
+  opacity: 0.4;
+}
+
+.empty-state-text {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Photo display in detail */
+.detail-photo {
+  width: 100%;
+  margin-bottom: 14px;
+  background: #fff;
+  border: 0.5px solid var(--ink);
+}
+
+.detail-photo img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+</style>
+</head>
+<body>
+
+<!-- ============================================
+     INTRO SCREEN
+     ============================================ -->
+<div class="intro-screen" id="introScreen">
+  <video autoplay muted playsinline class="intro-video">
+    <source src="src/intro.mp4" type="video/mp4"/>
+  </video>
+  <div class="intro-content">
+    <button id="enterBtn">ENTRER</button>
+  </div>
+</div>
+
+<!-- ============================================
+     MAIN APP
+     ============================================ -->
+<div class="app" id="app" style="display: none;">
+
+  <!-- Reorder banner -->
+  <div class="reorder-banner">
+    <div>
+      <div class="reorder-banner-label">⌃ MODE RÉORGANISATION</div>
+      <div class="reorder-banner-hint">Glisse pour réorganiser ta chronologie</div>
+    </div>
+    <button class="reorder-done" id="reorderDoneBtn">TERMINÉ</button>
+  </div>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-top">
+      <div class="header-title-block">
+        <div class="header-edition">VOL. 01 — 2026</div>
+        <div class="header-logo">LOBSTER</div>
+      </div>
+      <button class="header-menu" id="menuBtn">⌥</button>
+    </div>
+    <div class="header-counter">
+      <span id="badgeCount">00</span>
+      <span class="header-counter-label">/ 20 étapes</span>
+    </div>
+    <div class="progress-bar">
+      <div id="progressFill"></div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab active" data-filter="all">TOUTES</button>
+    <button class="tab" data-filter="pending">EN COURS</button>
+    <button class="tab" data-filter="validated">VALIDÉES</button>
+  </div>
+
+  <!-- Badge grid -->
+  <div class="badge-section">
+    <div class="badge-grid" id="badgeGrid"></div>
+  </div>
+
+  <!-- FAB -->
+  <button class="fab" id="fabBtn">+</button>
+
+</div>
+
+<!-- ============================================
+     DETAIL SCREEN
+     ============================================ -->
+<div class="detail-screen" id="detailScreen">
+  <div class="detail-header">
+    <button class="detail-back" id="detailBack">←</button>
+    <div class="detail-label" id="detailLabelTop">DÉTAIL · 00 / 20</div>
+    <div style="width: 30px;"></div>
+  </div>
+
+  <div class="detail-body">
+    <div class="detail-card">
+      <div class="detail-card-top">
+        <div id="detailNum">N° 00</div>
+        <div id="detailDot"></div>
+      </div>
+      <div id="detailTitle">Titre</div>
+      <div class="detail-card-bottom">
+        <span id="detailDate">EN ATTENTE</span>
+      </div>
+    </div>
+
+    <div class="detail-photo" id="detailPhoto" style="display: none;">
+      <img id="detailPhotoImg" src="" alt="Souvenir"/>
+    </div>
+
+    <div class="photo-upload" id="detailPhotoUpload">
+      <div class="photo-upload-icon">⊞</div>
+      <div class="photo-upload-label">AJOUTER UNE PHOTO SOUVENIR</div>
+      <input type="file" accept="image/*" id="detailPhotoInput" style="display: none;"/>
+    </div>
+
+    <div class="detail-note-card">
+      <div class="field-label">NOTE / SOUVENIR</div>
+      <textarea class="field-input" id="detailNote" placeholder="Raconte le moment..." style="margin-bottom: 0; border: none; padding: 8px 0;"></textarea>
+    </div>
+  </div>
+
+  <div class="detail-actions">
+    <button class="btn btn-secondary" id="detailDeleteBtn">SUPPRIMER</button>
+    <button class="btn btn-validate" id="detailValidateBtn">VALIDER</button>
+  </div>
+</div>
+
+<!-- ============================================
+     ABOUT SCREEN
+     ============================================ -->
+<div class="about-screen" id="aboutScreen">
+  <div class="about-header">
+    <button class="about-back" id="aboutBack">←</button>
+    <div class="about-label">L'HISTOIRE</div>
+    <div style="width: 30px;"></div>
+  </div>
+
+  <div class="about-body">
+    <div class="about-edition">VOL. 01 — INTRO</div>
+    <div class="about-title">Pourquoi un<br/>homard ?</div>
+
+    <p class="about-text">Les homards s'accouplent pour la vie. Ils choisissent un partenaire et se baladent dans l'océan en se tenant par les pinces, jusqu'à la fin.</p>
+
+    <p class="about-text">Cette appli, c'est notre océan. Vingt étapes pour raconter notre histoire — pas par hasard, vingt comme dans 2 fois 12:12.</p>
+
+    <p class="about-text">Chaque badge est un chapitre. Chaque chapitre a sa date, sa note, sa photo. C'est notre livre, en cours d'écriture.</p>
+
+    <div class="about-divider"></div>
+
+    <div class="about-meta-label">DÉBUT DU JOURNAL</div>
+    <div class="about-meta-value" id="aboutStartDate">— · — · ——</div>
+
+    <div class="about-divider"></div>
+
+    <div class="about-meta-label">DERNIER CHAPITRE</div>
+    <div class="about-meta-value" id="aboutLastDate">—</div>
+
+    <div class="about-footer">[12:12] · ÉDITION INTIME</div>
+  </div>
+</div>
+
+<!-- ============================================
+     ADD MODAL
+     ============================================ -->
+<div class="modal-overlay" id="addModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-label">NOUVEAU CHAPITRE</div>
+      <button class="modal-close" id="addModalClose">✕</button>
+    </div>
+    <div class="modal-title">Quelle étape veux-tu ajouter ?</div>
+
+    <div class="field-label">TITRE</div>
+    <input type="text" class="field-input" id="addTitleInput" placeholder="Ex: Premier appart à deux" maxlength="60"/>
+
+    <div class="field-label">NOTE <span style="opacity: 0.5;">(optionnel)</span></div>
+    <textarea class="field-input" id="addNoteInput" placeholder="Raconte le moment..." maxlength="500"></textarea>
+
+    <div class="photo-upload" id="addPhotoUpload">
+      <div class="photo-upload-icon">⊞</div>
+      <div class="photo-upload-label">AJOUTER UNE PHOTO</div>
+      <input type="file" accept="image/*" id="addPhotoInput" style="display: none;"/>
+    </div>
+
+    <button class="btn btn-primary" id="addCreateBtn">CRÉER LE BADGE →</button>
+  </div>
+</div>
+
+<!-- ============================================
+     OPTIONS MODAL
+     ============================================ -->
+<div class="modal-overlay" id="optionsModal">
+  <div class="options-menu">
+    <div class="options-menu-header">
+      <div class="modal-label">OPTIONS</div>
+      <button class="modal-close" id="optionsModalClose">✕</button>
+    </div>
+    <div class="options-menu-item" data-action="about">
+      <span class="options-menu-label">L'histoire de LOBSTER</span>
+      <span class="options-menu-arrow">→</span>
+    </div>
+    <div class="options-menu-item" data-action="reorder">
+      <span class="options-menu-label">Réorganiser la chronologie</span>
+      <span class="options-menu-arrow">⌃</span>
+    </div>
+    <div class="options-menu-item" data-action="export">
+      <span class="options-menu-label">Exporter le livre (PDF)</span>
+      <span class="options-menu-arrow">↓</span>
+    </div>
+    <div class="options-menu-item" data-action="reset">
+      <span class="options-menu-label" style="color: var(--lobster);">Tout réinitialiser</span>
+      <span class="options-menu-arrow" style="color: var(--lobster);">⌫</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================
+     CONFIRM DELETE MODAL
+     ============================================ -->
+<div class="modal-overlay" id="confirmModal">
+  <div class="modal" style="text-align: center;">
+    <div class="modal-label" style="margin-bottom: 12px;">CONFIRMATION</div>
+    <div class="modal-title" id="confirmTitle">Supprimer ce badge ?</div>
+    <p style="font-size: 13px; line-height: 1.5; color: var(--sepia); margin-bottom: 20px;" id="confirmText">Cette action est irréversible.</p>
+    <div class="btn-row">
+      <button class="btn btn-secondary" id="confirmCancel">ANNULER</button>
+      <button class="btn btn-primary" id="confirmOk">CONFIRMER</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================
+     CELEBRATION OVERLAY
+     ============================================ -->
+<div class="celebration" id="celebration">
+  <div class="celebration-pulse"></div>
+  <div class="celebration-card">
+    <div class="celebration-badge">+1 ÉTAPE</div>
+    <div class="celebration-card-top">
+      <div id="celebNum">N° 00</div>
+      <div class="celebration-check">✓</div>
+    </div>
+    <div id="celebTitle">Titre</div>
+    <div class="celebration-card-bottom" id="celebDate">VALIDÉ · 00·00·00</div>
+  </div>
+  <div class="celebration-text">
+    <div class="celebration-chapter">— CHAPITRE DÉBLOQUÉ —</div>
+    <div class="celebration-sub">Votre histoire avance.</div>
+  </div>
+</div>
+
+<!-- ============================================
+     FINALE (20/20)
+     ============================================ -->
+<div class="finale" id="finale">
+  <div class="finale-bg"></div>
+  <div class="finale-content">
+    <div class="finale-header">— FÉLICITATIONS —</div>
+    <div>
+      <div class="finale-number">20</div>
+      <div class="finale-count">/ 20 ÉTAPES</div>
+      <div class="finale-divider"></div>
+      <div class="finale-title">Notre histoire<br/>est complète.</div>
+      <div class="finale-sub">Mais comme un homard, on tient encore la pince. Pour la suite.</div>
+    </div>
+    <div class="finale-actions">
+      <button class="finale-btn" id="finaleClose">RETOUR</button>
+      <button class="finale-btn primary" id="finaleExport">EXPORTER LE LIVRE →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================
+     TOAST
+     ============================================ -->
+<div class="toast" id="toast"></div>
+
+<!-- ============================================
+     SCRIPT
+     ============================================ -->
+<script>
+/* ============================================
+   LOBSTER — Application logic
+   ============================================ */
+
+const STORAGE_KEY = 'lobster_v2_state';
+const APP_START_KEY = 'lobster_v2_start_date';
+
+// Default 20 badges (preserved from original — typos kept on purpose)
+const DEFAULT_BADGES = [
+  { id: 'b1',  title: 'Pas mon style' },
+  { id: 'b2',  title: 'Coup de foutre' },
+  { id: 'b3',  title: 'Twinies' },
+  { id: 'b4',  title: 'Amireux' },
+  { id: 'b5',  title: 'Meuf de taf' },
+  { id: 'b6',  title: 'Rupture' },
+  { id: 'b7',  title: 'Tatouage 12:12' },
+  { id: 'b8',  title: 'Concubin Renault' },
+  { id: 'b9',  title: 'Meuf de garage' },
+  { id: 'b10', title: 'Meuf de pneus' },
+  { id: 'b11', title: 'Compagnon Matelas' },
+  { id: 'b12', title: 'Compagnon chez les parents' },
+  { id: 'b13', title: 'Compagnon en vacances' },
+  { id: 'b14', title: 'Colocataire Loft Talkie Walkie' },
+  { id: 'b15', title: 'Femme/homme de ma vie' },
+  { id: 'b16', title: 'Meilleur beau-père' },
+  { id: 'b17', title: '60 ans' },
+  { id: 'b18', title: 'Mari & Femme "Vaux de Cerney"' },
+  { id: 'b19', title: 'Dernière femme/homme de ma vie' },
+  { id: 'b20', title: 'Helico bite & Boobs dance' }
+];
+
+// State
+let state = {
+  badges: [], // {id, title, validated, validatedAt, note, photo}
+  filter: 'all'
+};
+
+let currentBadgeId = null;
+let pendingAddPhoto = null;
+let pendingDetailPhoto = null;
+
+// ============================================
+// PERSISTENCE
+// ============================================
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const saved = JSON.parse(raw);
+      state.badges = saved.badges || [];
+    }
+  } catch (e) {
+    console.warn('Failed to load state', e);
+  }
+
+  // First launch: seed with default badges
+  if (state.badges.length === 0) {
+    state.badges = DEFAULT_BADGES.map(b => ({
+      ...b,
+      validated: false,
+      validatedAt: null,
+      note: '',
+      photo: null
+    }));
+  }
+
+  // Record start date if not set
+  if (!localStorage.getItem(APP_START_KEY)) {
+    localStorage.setItem(APP_START_KEY, new Date().toISOString());
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ badges: state.badges }));
+  } catch (e) {
+    console.warn('Failed to save state', e);
+    showToast('STOCKAGE PLEIN');
+  }
+}
+
+// ============================================
+// HELPERS
+// ============================================
+function formatDate(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  const dd = String(d.getDate()).padStart(2, '0');
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  const yy = String(d.getFullYear()).slice(-2);
+  return `${dd}·${mm}·${yy}`;
+}
+
+function showToast(msg, duration = 2000) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => toast.classList.remove('show'), duration);
+}
+
+function vibrate(pattern) {
+  if (navigator.vibrate) navigator.vibrate(pattern);
+}
+
+// ============================================
+// RENDER
+// ============================================
+function render() {
+  renderCounter();
+  renderGrid();
+}
+
+function renderCounter() {
+  const count = state.badges.filter(b => b.validated).length;
+  document.getElementById('badgeCount').textContent = String(count).padStart(2, '0');
+  const pct = (count / 20) * 100;
+  document.getElementById('progressFill').style.width = `${pct}%`;
+}
+
+function renderGrid() {
+  const grid = document.getElementById('badgeGrid');
+  grid.innerHTML = '';
+
+  const filtered = state.badges.filter(b => {
+    if (state.filter === 'all') return true;
+    if (state.filter === 'pending') return !b.validated;
+    if (state.filter === 'validated') return b.validated;
+    return true;
+  });
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `
+      <div class="empty-state" style="grid-column: 1 / -1;">
+        <div class="empty-state-icon">◯</div>
+        <div class="empty-state-text">${state.filter === 'validated' ? 'Aucune \u00e9tape valid\u00e9e pour l\u2019instant.' : 'Aucune \u00e9tape ici.'}</div>
+      </div>
+    `;
+    return;
+  }
+
+  filtered.forEach((badge, idx) => {
+    // Use global index for the badge number (position in full list)
+    const globalIdx = state.badges.indexOf(badge);
+    const num = String(globalIdx + 1).padStart(2, '0');
+    const card = document.createElement('div');
+    card.className = 'badge-card' + (badge.validated ? ' validated' : '');
+    card.dataset.id = badge.id;
+    card.draggable = false;
+    card.innerHTML = `
+      <span class="badge-drag-handle">⋮⋮</span>
+      <div class="badge-card-top">
+        <span class="badge-num">N° ${num}</span>
+        <span class="badge-dot"></span>
+      </div>
+      <div class="badge-title">${escapeHtml(badge.title)}</div>
+      <div class="badge-status"></div>
+    `;
+    card.addEventListener('click', () => {
+      if (!document.body.classList.contains('reorder-mode')) {
+        openDetail(badge.id);
+      }
+    });
+    grid.appendChild(card);
+  });
+
+  if (document.body.classList.contains('reorder-mode')) {
+    setupDragAndDrop();
+  }
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
+// ============================================
+// TABS
+// ============================================
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    state.filter = tab.dataset.filter;
+    renderGrid();
+  });
+});
+
+// ============================================
+// INTRO
+// ============================================
+const introScreen = document.getElementById('introScreen');
+const enterBtn = document.getElementById('enterBtn');
+const app = document.getElementById('app');
+
+setTimeout(() => {
+  enterBtn.style.opacity = '1';
+  enterBtn.style.pointerEvents = 'auto';
+}, 5000);
+
+enterBtn.addEventListener('click', () => {
+  introScreen.classList.add('exit');
+  setTimeout(() => {
+    introScreen.style.display = 'none';
+    app.style.display = 'block';
+  }, 800);
+});
+
+// Skip intro if user already entered before in this session
+// (Useful for dev. Comment out the next line to always show intro.)
+// app.style.display = 'block'; introScreen.style.display = 'none';
+
+// ============================================
+// DETAIL VIEW
+// ============================================
+function openDetail(id) {
+  const badge = state.badges.find(b => b.id === id);
+  if (!badge) return;
+  currentBadgeId = id;
+  pendingDetailPhoto = null;
+
+  const idx = state.badges.indexOf(badge);
+  const num = String(idx + 1).padStart(2, '0');
+
+  document.getElementById('detailLabelTop').textContent = `DÉTAIL · ${num} / ${String(state.badges.length).padStart(2, '0')}`;
+  document.getElementById('detailNum').textContent = `N° ${num}`;
+  document.getElementById('detailTitle').textContent = badge.title;
+  document.getElementById('detailDate').textContent = badge.validated
+    ? `VALIDÉ · ${formatDate(badge.validatedAt)}`
+    : 'EN COURS';
+
+  const dot = document.getElementById('detailDot');
+  if (badge.validated) dot.classList.add('validated');
+  else dot.classList.remove('validated');
+
+  document.getElementById('detailNote').value = badge.note || '';
+
+  const photoEl = document.getElementById('detailPhoto');
+  const uploadEl = document.getElementById('detailPhotoUpload');
+  if (badge.photo) {
+    document.getElementById('detailPhotoImg').src = badge.photo;
+    photoEl.style.display = 'block';
+    uploadEl.querySelector('.photo-upload-label').textContent = 'CHANGER LA PHOTO';
+    uploadEl.querySelector('.photo-upload-icon').textContent = '↻';
+  } else {
+    photoEl.style.display = 'none';
+    uploadEl.querySelector('.photo-upload-label').textContent = 'AJOUTER UNE PHOTO SOUVENIR';
+    uploadEl.querySelector('.photo-upload-icon').textContent = '⊞';
+  }
+
+  const validateBtn = document.getElementById('detailValidateBtn');
+  if (badge.validated) {
+    validateBtn.textContent = 'ANNULER LA VALIDATION';
+    validateBtn.classList.add('validated');
+  } else {
+    validateBtn.textContent = '✓ VALIDER CETTE ÉTAPE';
+    validateBtn.classList.remove('validated');
+  }
+
+  document.getElementById('detailScreen').classList.add('show');
+}
+
+function closeDetail() {
+  // Save note before closing
+  if (currentBadgeId) {
+    const badge = state.badges.find(b => b.id === currentBadgeId);
+    if (badge) {
+      badge.note = document.getElementById('detailNote').value.trim();
+      if (pendingDetailPhoto !== null) {
+        badge.photo = pendingDetailPhoto;
+      }
+      saveState();
+      render();
+    }
+  }
+  document.getElementById('detailScreen').classList.remove('show');
+  currentBadgeId = null;
+  pendingDetailPhoto = null;
+}
+
+document.getElementById('detailBack').addEventListener('click', closeDetail);
+
+// Auto-save note on blur
+document.getElementById('detailNote').addEventListener('blur', () => {
+  if (!currentBadgeId) return;
+  const badge = state.badges.find(b => b.id === currentBadgeId);
+  if (badge) {
+    badge.note = document.getElementById('detailNote').value.trim();
+    saveState();
+  }
+});
+
+// Photo upload (detail)
+document.getElementById('detailPhotoUpload').addEventListener('click', () => {
+  document.getElementById('detailPhotoInput').click();
+});
+
+document.getElementById('detailPhotoInput').addEventListener('change', async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const dataUrl = await resizeImage(file, 1000);
+  pendingDetailPhoto = dataUrl;
+  document.getElementById('detailPhotoImg').src = dataUrl;
+  document.getElementById('detailPhoto').style.display = 'block';
+  e.target.value = '';
+});
+
+// Validate / unvalidate
+document.getElementById('detailValidateBtn').addEventListener('click', () => {
+  if (!currentBadgeId) return;
+  const badge = state.badges.find(b => b.id === currentBadgeId);
+  if (!badge) return;
+
+  // Save current edits first
+  badge.note = document.getElementById('detailNote').value.trim();
+  if (pendingDetailPhoto !== null) badge.photo = pendingDetailPhoto;
+
+  if (badge.validated) {
+    // Unvalidate
+    badge.validated = false;
+    badge.validatedAt = null;
+    saveState();
+    render();
+    closeDetail();
+    showToast('VALIDATION ANNULÉE');
+  } else {
+    // Validate
+    badge.validated = true;
+    badge.validatedAt = new Date().toISOString();
+    saveState();
+
+    const validatedCount = state.badges.filter(b => b.validated).length;
+    document.getElementById('detailScreen').classList.remove('show');
+
+    if (validatedCount === 20) {
+      // FINALE
+      setTimeout(() => showFinale(), 300);
+    } else {
+      // Normal celebration
+      showCelebration(badge);
+    }
+    render();
+  }
+});
+
+// Delete badge
+document.getElementById('detailDeleteBtn').addEventListener('click', () => {
+  if (!currentBadgeId) return;
+  const badge = state.badges.find(b => b.id === currentBadgeId);
+  if (!badge) return;
+  showConfirm(
+    `Supprimer "${badge.title}" ?`,
+    'Le badge et son contenu (note, photo) seront perdus.',
+    () => {
+      state.badges = state.badges.filter(b => b.id !== currentBadgeId);
+      saveState();
+      render();
+      document.getElementById('detailScreen').classList.remove('show');
+      currentBadgeId = null;
+      showToast('BADGE SUPPRIMÉ');
+    }
+  );
+});
+
+// ============================================
+// IMAGE RESIZE (to keep localStorage manageable)
+// ============================================
+function resizeImage(file, maxDim) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        let { width, height } = img;
+        if (width > height && width > maxDim) {
+          height = (height * maxDim) / width;
+          width = maxDim;
+        } else if (height > maxDim) {
+          width = (width * maxDim) / height;
+          height = maxDim;
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, width, height);
+        resolve(canvas.toDataURL('image/jpeg', 0.82));
+      };
+      img.onerror = reject;
+      img.src = e.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+// ============================================
+// ADD MODAL
+// ============================================
+const addModal = document.getElementById('addModal');
+const fabBtn = document.getElementById('fabBtn');
+
+fabBtn.addEventListener('click', () => {
+  document.getElementById('addTitleInput').value = '';
+  document.getElementById('addNoteInput').value = '';
+  pendingAddPhoto = null;
+  const upload = document.getElementById('addPhotoUpload');
+  upload.classList.remove('has-photo');
+  upload.innerHTML = `
+    <div class="photo-upload-icon">⊞</div>
+    <div class="photo-upload-label">AJOUTER UNE PHOTO</div>
+    <input type="file" accept="image/*" id="addPhotoInput" style="display: none;"/>
+  `;
+  rebindAddPhotoUpload();
+  addModal.classList.add('show');
+});
+
+document.getElementById('addModalClose').addEventListener('click', () => {
+  addModal.classList.remove('show');
+});
+
+addModal.addEventListener('click', (e) => {
+  if (e.target === addModal) addModal.classList.remove('show');
+});
+
+function rebindAddPhotoUpload() {
+  const upload = document.getElementById('addPhotoUpload');
+  upload.addEventListener('click', () => {
+    document.getElementById('addPhotoInput').click();
+  });
+  document.getElementById('addPhotoInput').addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const dataUrl = await resizeImage(file, 1000);
+    pendingAddPhoto = dataUrl;
+    upload.classList.add('has-photo');
+    upload.innerHTML = `<img src="${dataUrl}" alt="Photo"/><input type="file" accept="image/*" id="addPhotoInput" style="display: none;"/>`;
+    rebindAddPhotoUpload();
+  });
+}
+rebindAddPhotoUpload();
+
+document.getElementById('addCreateBtn').addEventListener('click', () => {
+  const title = document.getElementById('addTitleInput').value.trim();
+  if (!title) {
+    showToast('IL FAUT UN TITRE');
+    return;
+  }
+  const note = document.getElementById('addNoteInput').value.trim();
+  const newBadge = {
+    id: 'b' + Date.now(),
+    title,
+    note,
+    photo: pendingAddPhoto,
+    validated: false,
+    validatedAt: null
+  };
+  state.badges.push(newBadge);
+  saveState();
+  render();
+  addModal.classList.remove('show');
+  showToast('NOUVEAU CHAPITRE AJOUTÉ');
+});
+
+// ============================================
+// OPTIONS MENU
+// ============================================
+const optionsModal = document.getElementById('optionsModal');
+const menuBtn = document.getElementById('menuBtn');
+
+menuBtn.addEventListener('click', () => {
+  optionsModal.classList.add('show');
+});
+
+document.getElementById('optionsModalClose').addEventListener('click', () => {
+  optionsModal.classList.remove('show');
+});
+
+optionsModal.addEventListener('click', (e) => {
+  if (e.target === optionsModal) optionsModal.classList.remove('show');
+});
+
+document.querySelectorAll('.options-menu-item').forEach(item => {
+  item.addEventListener('click', () => {
+    const action = item.dataset.action;
+    optionsModal.classList.remove('show');
+
+    if (action === 'about') {
+      openAbout();
+    } else if (action === 'reorder') {
+      enterReorderMode();
+    } else if (action === 'export') {
+      exportPDF();
+    } else if (action === 'reset') {
+      showConfirm(
+        'Tout réinitialiser ?',
+        'Tous les badges, notes, photos et dates seront perdus définitivement.',
+        () => {
+          localStorage.removeItem(STORAGE_KEY);
+          state.badges = [];
+          loadState();
+          render();
+          showToast('APPLICATION RÉINITIALISÉE');
+        }
+      );
+    }
+  });
+});
+
+// ============================================
+// ABOUT SCREEN
+// ============================================
+function openAbout() {
+  const startISO = localStorage.getItem(APP_START_KEY);
+  if (startISO) {
+    const d = new Date(startISO);
+    document.getElementById('aboutStartDate').textContent = `${String(d.getDate()).padStart(2,'0')} · ${String(d.getMonth()+1).padStart(2,'0')} · ${d.getFullYear()}`;
+  }
+
+  const validated = state.badges.filter(b => b.validated && b.validatedAt);
+  if (validated.length > 0) {
+    const last = validated.reduce((a, b) => new Date(a.validatedAt) > new Date(b.validatedAt) ? a : b);
+    document.getElementById('aboutLastDate').textContent = `${last.title.substring(0, 30)} · ${formatDate(last.validatedAt)}`;
+  } else {
+    document.getElementById('aboutLastDate').textContent = 'En attente…';
+  }
+
+  document.getElementById('aboutScreen').classList.add('show');
+}
+
+document.getElementById('aboutBack').addEventListener('click', () => {
+  document.getElementById('aboutScreen').classList.remove('show');
+});
+
+// ============================================
+// REORDER MODE
+// ============================================
+function enterReorderMode() {
+  // Force "all" filter so user sees full chronology
+  state.filter = 'all';
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelector('.tab[data-filter="all"]').classList.add('active');
+  renderGrid();
+  document.body.classList.add('reorder-mode');
+}
+
+document.getElementById('reorderDoneBtn').addEventListener('click', () => {
+  document.body.classList.remove('reorder-mode');
+  saveState();
+  render();
+  showToast('CHRONOLOGIE MISE À JOUR');
+});
+
+// Drag and drop with pointer events (works on touch + mouse)
+let draggedCard = null;
+let draggedId = null;
+let placeholder = null;
+let dragOffset = { x: 0, y: 0 };
+
+function setupDragAndDrop() {
+  const cards = document.querySelectorAll('.badge-card');
+  cards.forEach(card => {
+    card.addEventListener('pointerdown', onPointerDown);
+  });
+}
+
+function onPointerDown(e) {
+  if (!document.body.classList.contains('reorder-mode')) return;
+  const card = e.currentTarget;
+  draggedCard = card;
+  draggedId = card.dataset.id;
+
+  const rect = card.getBoundingClientRect();
+  dragOffset.x = e.clientX - rect.left;
+  dragOffset.y = e.clientY - rect.top;
+
+  card.classList.add('dragging');
+  card.style.position = 'fixed';
+  card.style.left = (e.clientX - dragOffset.x) + 'px';
+  card.style.top = (e.clientY - dragOffset.y) + 'px';
+  card.style.width = rect.width + 'px';
+  card.style.zIndex = '1000';
+  card.style.pointerEvents = 'none';
+
+  placeholder = document.createElement('div');
+  placeholder.style.width = rect.width + 'px';
+  placeholder.style.height = rect.height + 'px';
+  placeholder.style.opacity = '0';
+  card.parentNode.insertBefore(placeholder, card.nextSibling);
+
+  document.addEventListener('pointermove', onPointerMove);
+  document.addEventListener('pointerup', onPointerUp);
+  vibrate(20);
+}
+
+function onPointerMove(e) {
+  if (!draggedCard) return;
+  e.preventDefault();
+  draggedCard.style.left = (e.clientX - dragOffset.x) + 'px';
+  draggedCard.style.top = (e.clientY - dragOffset.y) + 'px';
+
+  // Find element under pointer
+  const targetCard = getCardUnderPoint(e.clientX, e.clientY);
+
+  document.querySelectorAll('.badge-card.drop-target').forEach(c => c.classList.remove('drop-target'));
+
+  if (targetCard && targetCard !== draggedCard && targetCard !== placeholder) {
+    targetCard.classList.add('drop-target');
+  }
+}
+
+function getCardUnderPoint(x, y) {
+  const elements = document.elementsFromPoint(x, y);
+  for (const el of elements) {
+    if (el.classList && el.classList.contains('badge-card') && !el.classList.contains('dragging')) {
+      return el;
+    }
+  }
+  return null;
+}
+
+function onPointerUp(e) {
+  if (!draggedCard) return;
+
+  const targetCard = getCardUnderPoint(e.clientX, e.clientY);
+
+  if (targetCard && targetCard.dataset.id !== draggedId) {
+    // Reorder in state
+    const draggedIdx = state.badges.findIndex(b => b.id === draggedId);
+    const targetIdx = state.badges.findIndex(b => b.id === targetCard.dataset.id);
+    if (draggedIdx > -1 && targetIdx > -1) {
+      const [moved] = state.badges.splice(draggedIdx, 1);
+      state.badges.splice(targetIdx, 0, moved);
+    }
+  }
+
+  document.querySelectorAll('.badge-card.drop-target').forEach(c => c.classList.remove('drop-target'));
+  if (placeholder) placeholder.remove();
+
+  // Reset dragged card
+  draggedCard.classList.remove('dragging');
+  draggedCard.style.cssText = '';
+  draggedCard = null;
+  draggedId = null;
+  placeholder = null;
+
+  document.removeEventListener('pointermove', onPointerMove);
+  document.removeEventListener('pointerup', onPointerUp);
+
+  renderGrid();
+}
+
+// ============================================
+// CELEBRATION
+// ============================================
+function showCelebration(badge) {
+  const idx = state.badges.indexOf(badge);
+  const num = String(idx + 1).padStart(2, '0');
+  document.getElementById('celebNum').textContent = `N° ${num}`;
+  document.getElementById('celebTitle').textContent = badge.title;
+  document.getElementById('celebDate').textContent = `VALIDÉ · ${formatDate(badge.validatedAt)}`;
+
+  const celeb = document.getElementById('celebration');
+  celeb.classList.add('show');
+
+  // Generate confetti
+  const colors = ['var(--lobster)', 'var(--cream)'];
+  const shapes = ['square', 'circle', 'diamond'];
+  // Clean existing confetti
+  celeb.querySelectorAll('.confetti').forEach(c => c.remove());
+
+  for (let i = 0; i < 18; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    const shape = shapes[i % shapes.length];
+    const color = colors[i % 2];
+    c.style.background = color;
+    if (shape === 'circle') c.style.borderRadius = '50%';
+    if (shape === 'diamond') c.style.transform = 'rotate(45deg)';
+
+    // Random starting position around the card
+    const angle = (Math.PI * 2 * i) / 18 + Math.random() * 0.3;
+    const dist = 150 + Math.random() * 120;
+    const tx = Math.cos(angle) * dist;
+    const ty = Math.sin(angle) * dist - 80;
+    c.style.setProperty('--tx', `${tx}px`);
+    c.style.setProperty('--ty', `${ty}px`);
+    c.style.left = '50%';
+    c.style.top = '50%';
+    c.style.animationDelay = (Math.random() * 0.2) + 's';
+    celeb.appendChild(c);
+  }
+
+  vibrate([30, 50, 60]);
+
+  setTimeout(() => {
+    celeb.classList.remove('show');
+  }, 2200);
+}
+
+// ============================================
+// FINALE (20/20)
+// ============================================
+function showFinale() {
+  document.getElementById('finale').classList.add('show');
+  vibrate([60, 80, 120, 80, 200]);
+}
+
+document.getElementById('finaleClose').addEventListener('click', () => {
+  document.getElementById('finale').classList.remove('show');
+});
+
+document.getElementById('finaleExport').addEventListener('click', () => {
+  document.getElementById('finale').classList.remove('show');
+  setTimeout(() => exportPDF(), 400);
+});
+
+// ============================================
+// CONFIRM DIALOG
+// ============================================
+function showConfirm(title, text, onConfirm) {
+  document.getElementById('confirmTitle').textContent = title;
+  document.getElementById('confirmText').textContent = text;
+  const modal = document.getElementById('confirmModal');
+  modal.classList.add('show');
+
+  const ok = document.getElementById('confirmOk');
+  const cancel = document.getElementById('confirmCancel');
+
+  const cleanup = () => {
+    modal.classList.remove('show');
+    ok.onclick = null;
+    cancel.onclick = null;
+  };
+
+  ok.onclick = () => { cleanup(); onConfirm(); };
+  cancel.onclick = cleanup;
+}
+
+// ============================================
+// PDF EXPORT
+// ============================================
+async function exportPDF() {
+  showToast('PRÉPARATION DU LIVRE…', 3000);
+  try {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+    const W = 210, H = 297;
+
+    // Helper: load image as DataURL with sizing
+    const addImage = (dataUrl, x, y, maxW, maxH) => {
+      try {
+        const props = doc.getImageProperties(dataUrl);
+        let w = maxW, h = (props.height * maxW) / props.width;
+        if (h > maxH) { h = maxH; w = (props.width * maxH) / props.height; }
+        doc.addImage(dataUrl, 'JPEG', x, y, w, h);
+      } catch (e) {
+        console.warn('Image add failed', e);
+      }
+    };
+
+    // ===== COVER =====
+    doc.setFillColor(26, 20, 16);
+    doc.rect(0, 0, W, H, 'F');
+
+    doc.setTextColor(196, 77, 58);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9);
+    doc.text('VOL. 01 — 2026', 20, 30);
+
+    doc.setTextColor(242, 237, 228);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(54);
+    doc.text('LOBSTER', 20, 60);
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(11);
+    doc.setTextColor(201, 192, 176);
+    doc.text('Notre histoire en 20 étapes.', 20, 72);
+
+    doc.setDrawColor(196, 77, 58);
+    doc.setLineWidth(0.3);
+    doc.line(20, H - 50, W - 20, H - 50);
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9);
+    doc.setTextColor(107, 93, 79);
+    doc.text('[12:12] · ÉDITION INTIME', 20, H - 35);
+
+    const today = new Date();
+    doc.text(`Imprimé le ${String(today.getDate()).padStart(2,'0')}·${String(today.getMonth()+1).padStart(2,'0')}·${today.getFullYear()}`, 20, H - 28);
+
+    // ===== INTRO PAGE =====
+    doc.addPage();
+    doc.setFillColor(242, 237, 228);
+    doc.rect(0, 0, W, H, 'F');
+
+    doc.setTextColor(196, 77, 58);
+    doc.setFontSize(9);
+    doc.text('VOL. 01 — INTRO', 20, 30);
+
+    doc.setFont('helvetica', 'bold');
+    doc.setTextColor(26, 20, 16);
+    doc.setFontSize(32);
+    doc.text('Pourquoi un', 20, 55);
+    doc.text('homard ?', 20, 68);
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(11);
+    doc.setTextColor(60, 45, 36);
+    const introText = [
+      'Les homards s\'accouplent pour la vie. Ils choisissent un partenaire',
+      'et se baladent dans l\'océan en se tenant par les pinces, jusqu\'à la fin.',
+      '',
+      'Ce livre, c\'est notre océan. Vingt étapes pour raconter notre histoire',
+      '— pas par hasard, vingt comme dans 2 fois 12:12.',
+      '',
+      'Chaque chapitre a sa date, sa note, sa photo. C\'est notre livre,',
+      'en cours d\'écriture.'
+    ];
+    introText.forEach((line, i) => {
+      doc.text(line, 20, 90 + i * 8);
+    });
+
+    // ===== CHAPTERS =====
+    const validated = state.badges.filter(b => b.validated);
+
+    for (let i = 0; i < state.badges.length; i++) {
+      const badge = state.badges[i];
+      doc.addPage();
+      doc.setFillColor(242, 237, 228);
+      doc.rect(0, 0, W, H, 'F');
+
+      const num = String(i + 1).padStart(2, '0');
+
+      // Chapter header
+      doc.setTextColor(107, 93, 79);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9);
+      doc.text(`N° ${num} / 20`, 20, 30);
+
+      // Title
+      doc.setFont('helvetica', 'bold');
+      doc.setTextColor(26, 20, 16);
+      doc.setFontSize(28);
+      const splitTitle = doc.splitTextToSize(badge.title, W - 40);
+      doc.text(splitTitle, 20, 55);
+
+      // Status line
+      let y = 55 + splitTitle.length * 12 + 8;
+      doc.setDrawColor(196, 77, 58);
+      doc.setLineWidth(0.5);
+      doc.line(20, y, 60, y);
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9);
+      doc.setTextColor(badge.validated ? 196 : 107, badge.validated ? 77 : 93, badge.validated ? 58 : 79);
+      const statusText = badge.validated
+        ? `VALIDÉ · ${formatDate(badge.validatedAt)}`
+        : 'EN COURS';
+      doc.text(statusText, 20, y + 8);
+      y += 20;
+
+      // Photo
+      if (badge.photo) {
+        try {
+          addImage(badge.photo, 20, y, W - 40, 100);
+          y += 105;
+        } catch (e) {
+          console.warn(e);
+        }
+      }
+
+      // Note
+      if (badge.note) {
+        doc.setFont('helvetica', 'normal');
+        doc.setTextColor(107, 93, 79);
+        doc.setFontSize(8);
+        doc.text('NOTE', 20, y);
+        y += 6;
+
+        doc.setFont('helvetica', 'italic');
+        doc.setTextColor(60, 45, 36);
+        doc.setFontSize(11);
+        const splitNote = doc.splitTextToSize('« ' + badge.note + ' »', W - 40);
+        doc.text(splitNote, 20, y);
+        y += splitNote.length * 6;
+      } else if (!badge.validated) {
+        doc.setFont('helvetica', 'italic');
+        doc.setTextColor(180, 170, 155);
+        doc.setFontSize(11);
+        doc.text('— chapitre à écrire —', 20, y);
+      }
+
+      // Footer
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8);
+      doc.setTextColor(107, 93, 79);
+      doc.text(`LOBSTER · ${num}`, 20, H - 15);
+    }
+
+    // ===== END PAGE =====
+    doc.addPage();
+    doc.setFillColor(196, 77, 58);
+    doc.rect(0, 0, W, H, 'F');
+
+    doc.setTextColor(242, 237, 228);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9);
+    doc.text('— FIN DU TOME 1 —', 20, 30);
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(70);
+    doc.text(`${validated.length}`, 20, 130);
+    doc.setFontSize(14);
+    doc.text(`/ 20 ÉTAPES VALIDÉES`, 20, 145);
+
+    doc.setDrawColor(242, 237, 228);
+    doc.setLineWidth(0.3);
+    doc.line(20, 165, W - 20, 165);
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(22);
+    doc.text('La suite s\'écrit chaque jour.', 20, 185);
+
+    const fileName = `LOBSTER_${today.getFullYear()}${String(today.getMonth()+1).padStart(2,'0')}${String(today.getDate()).padStart(2,'0')}.pdf`;
+    doc.save(fileName);
+    showToast('LIVRE EXPORTÉ ✓');
+  } catch (e) {
+    console.error(e);
+    showToast('ERREUR D\'EXPORT');
+  }
+}
+
+// ============================================
+// INIT
+// ============================================
+loadState();
+render();
+
+// PWA service worker (optional, registered if available)
+if ('serviceWorker' in navigator) {
+  // No SW shipped yet — the manifest is enough for "Add to home screen"
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "name": "LOBSTER — Notre histoire",
+  "short_name": "LOBSTER",
+  "description": "20 étapes pour raconter notre histoire. Édition intime [12:12].",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1A1410",
+  "theme_color": "#1A1410",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
